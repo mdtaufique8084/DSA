@@ -2,17 +2,17 @@ class Solution {
     public void rotate(int[] nums, int k) {
         int n=nums.length;
         k=k%n;
-        rotateArray(nums,0,n-k-1);
-        rotateArray(nums,n-k,n-1);
-        rotateArray(nums,0,n-1);
+        reverse(0,n-1,nums);
+        reverse(0,k-1,nums);
+        reverse(k,n-1,nums);
     }
-    private void rotateArray(int[] arr,int i,int j){
-        while(i<j){
-            int temp=arr[i];
-            arr[i]=arr[j];
-            arr[j]=temp;
-            i++;
-            j--;
+    private void reverse(int st,int end,int[] nums){
+        while(st<end){
+            int temp=nums[st];
+            nums[st]=nums[end];
+            nums[end]=temp;
+            st++;
+            end--;
         }
     }
 }
