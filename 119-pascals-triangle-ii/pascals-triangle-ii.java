@@ -1,19 +1,18 @@
 class Solution {
-    public List<Integer> getRow(int rowIndex) {
-        List<List<Integer>> pascal=new ArrayList<>();
-        for(int i=0;i<rowIndex+1;i++){
-            List<Integer> row=new ArrayList<>();
+    public List<Integer> getRow(int r) {
+        List<Integer> prev=new ArrayList<>();
+        for(int i=0;i<r+1;i++){
+            List<Integer> curr=new ArrayList<>();
             for(int j=0;j<=i;j++){
                 if(j==0 || j==i){
-                    row.add(1);
+                    curr.add(1);
                 }
                 else{
-                    int val=pascal.get(i-1).get(j-1)+pascal.get(i-1).get(j);
-                    row .add(val);
+                    curr.add(prev.get(j)+prev.get(j-1));
                 }
             }
-            pascal.add(row);
+            prev=curr;
         }
-        return pascal.get(rowIndex);
+        return prev;
     }
 }
