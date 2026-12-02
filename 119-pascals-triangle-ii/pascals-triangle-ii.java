@@ -1,7 +1,7 @@
 class Solution {
     public List<Integer> getRow(int rowIndex) {
         List<List<Integer>> pascal=new ArrayList<>();
-        for(int i=0;i<=33;i++){
+        for(int i=0;i<rowIndex+1;i++){
             List<Integer> row=new ArrayList<>();
             for(int j=0;j<=i;j++){
                 if(j==0 || j==i){
